@@ -61,6 +61,27 @@ FEATURE_COLS: list[str] = (
     NUMERIC_COLS + LOG_NUMERIC_COLS + BINARY_COLS + CATEGORICAL_COLS
 )
 
+ENGINEERED_COLS: set[str] = {
+    "amount_usd",
+    "hour_of_day",
+    "is_night",
+    "ip_country_mismatch",
+    "user_tx_count_1h",
+    "user_tx_count_24h",
+    "time_since_last_tx_sec",
+    "amount_to_user_avg_ratio",
+}
+
+RAW_PIPELINE_COLS: list[str] = [
+    "transaction_id",
+    "timestamp",
+    "user_id",
+    "amount",
+    "currency",
+    "user_home_country",
+    "ip_country",
+]
+
 DROP_COLS: list[str] = [
     "timestamp",
     "transaction_id",
