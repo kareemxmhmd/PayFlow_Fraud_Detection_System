@@ -29,7 +29,6 @@ NUMERIC_COLS: list[str] = [
     "hour_of_day",
     "user_tx_count_1h",
     "user_tx_count_24h",
-    "merchant_fraud_rate_7d_lag",
 ]
 
 LOG_NUMERIC_COLS: list[str] = [
