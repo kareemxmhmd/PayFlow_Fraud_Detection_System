@@ -11,7 +11,7 @@ from src.config import (
 
 
 def add_base_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Parse timestamps, sort chronologically, and compute stateless transaction features."""
+
     df = df.copy()
     df["timestamp"] = pd.to_datetime(df["timestamp"])
     df = df.sort_values(["timestamp", "transaction_id"]).reset_index(drop=True)
@@ -27,7 +27,7 @@ def add_base_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_user_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Compute leak-free rolling and expanding behavioral features per user."""
+
     df = df.sort_values(["user_id", "timestamp", "transaction_id"]).reset_index(drop=True)
 
     for col_name, window in [("user_tx_count_1h", "1h"), ("user_tx_count_24h", "24h")]:
@@ -59,7 +59,7 @@ def get_split_boundaries(
     val_days: int = VAL_DAYS,
     test_days: int = TEST_DAYS,
 ) -> tuple[pd.Timestamp, pd.Timestamp, pd.Timestamp]:
-    """Compute temporal split cutoff timestamps for train, validation, and test sets."""
+
     start = df["timestamp"].min().normalize()
     train_end = start + pd.Timedelta(days=train_days)
     val_end = train_end + pd.Timedelta(days=val_days)
@@ -73,7 +73,7 @@ def build_and_split_data(
     val_days: int = VAL_DAYS,
     test_days: int = TEST_DAYS,
 ) -> tuple[pd.DataFrame, pd.Series, pd.DataFrame, pd.Series, pd.DataFrame, pd.Series]:
-    """Build all features and split chronologically into train, validation, and test sets."""
+
     df = add_base_features(df)
     train_end, val_end, test_end = get_split_boundaries(
         df, train_days=train_days, val_days=val_days, test_days=test_days
