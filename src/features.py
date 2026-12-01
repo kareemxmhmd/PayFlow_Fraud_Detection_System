@@ -1,8 +1,6 @@
 import pandas as pd
 
 from src.config import (
-     BAYESIAN_SMOOTHING_M,
-     CHARGEBACK_LAG_DAYS,
      DROP_COLS,
      FX_TO_USD,
      RAW_DATA_PATH,
@@ -18,7 +16,7 @@ def add_base_features(df: pd.DataFrame) -> pd.DataFrame:
      df["timestamp"] = pd.to_datetime(df["timestamp"])
      df = df.sort_values(["timestamp", "transaction_id"]).reset_index(drop=True)
 
-     df["amount_usd"] = df["amount"] / df["currency"].map(FX_TO_USD).round(2)
+     df["amount_usd"] = (df["amount"] / df["currency"].map(FX_TO_USD)).round(2)
      df["hour_of_day"] = df["timestamp"].dt.hour
      df["is_night"] = df["timestamp"].dt.hour.between(1, 5).astype(int)
      df["ip_country_mismatch"] = (
