@@ -75,11 +75,11 @@ def build_and_split_data(
 ) -> tuple[pd.DataFrame, pd.Series, pd.DataFrame, pd.Series, pd.DataFrame, pd.Series]:
 
     df = add_base_features(df)
+    df = add_user_features(df)
     train_end, val_end, test_end = get_split_boundaries(
         df, train_days=train_days, val_days=val_days, test_days=test_days
     )
-    df = add_user_features(df)
-
+    
     train_df = df[df["timestamp"] < train_end].copy()
     val_df = df[(df["timestamp"] >= train_end) & (df["timestamp"] < val_end)].copy()
     test_df = df[(df["timestamp"] >= val_end) & (df["timestamp"] < test_end)].copy()
