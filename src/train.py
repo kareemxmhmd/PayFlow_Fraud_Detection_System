@@ -2,7 +2,6 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
-from lightgbm import LGBMClassifier
 from sklearn.metrics import (
     average_precision_score,
     confusion_matrix,
@@ -14,28 +13,10 @@ from sklearn.metrics import (
 )
 from sklearn.pipeline import Pipeline
 
-from src.config import ARTIFACTS_DIR, FEATURE_COLS, RANDOM_STATE, RAW_DATA_PATH
+from src.config import ARTIFACTS_DIR, FEATURE_COLS, RAW_DATA_PATH
 from src.features import build_and_split_data
 from src.preprocess import build_preprocessor
-
-
-def build_model() -> LGBMClassifier:
-    return LGBMClassifier(
-        n_estimators=500,
-        learning_rate=0.03,
-        max_depth=3,
-        num_leaves=7,
-        min_child_samples=80,
-        subsample=0.7,
-        subsample_freq=1,
-        colsample_bytree=0.6,
-        reg_alpha=2.0,
-        reg_lambda=15.0,
-        scale_pos_weight=1,
-        random_state=RANDOM_STATE,
-        n_jobs=1,
-        verbose=-1,
-    )
+from src.model import build_model
 
 
 def find_best_threshold(y_true: pd.Series, probs: np.ndarray) -> float:
