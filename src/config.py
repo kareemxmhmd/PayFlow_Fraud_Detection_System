@@ -27,8 +27,6 @@ NUMERIC_COLS: list[str] = [
     "account_age_days",
     "failed_attempts_1h",
     "hour_of_day",
-    "user_tx_count_1h",
-    "user_tx_count_24h",
 ]
 
 LOG_NUMERIC_COLS: list[str] = [
@@ -44,7 +42,6 @@ BINARY_COLS: list[str] = [
     "is_vpn_or_proxy",
     "is_international",
     "is_night",
-    "ip_country_mismatch",
 ]
 
 CATEGORICAL_COLS: list[str] = [
