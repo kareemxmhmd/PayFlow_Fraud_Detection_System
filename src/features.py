@@ -9,9 +9,7 @@ from src.config import (
     VAL_DAYS,
 )
 
-
 def add_base_features(df: pd.DataFrame) -> pd.DataFrame:
-
     df = df.copy()
     df["timestamp"] = pd.to_datetime(df["timestamp"])
     df = df.sort_values(["timestamp", "transaction_id"]).reset_index(drop=True)
@@ -19,27 +17,11 @@ def add_base_features(df: pd.DataFrame) -> pd.DataFrame:
     df["amount_usd"] = (df["amount"] / df["currency"].map(FX_TO_USD)).round(2)
     df["hour_of_day"] = df["timestamp"].dt.hour
     df["is_night"] = df["timestamp"].dt.hour.between(1, 5).astype(int)
-    df["ip_country_mismatch"] = (
-        (df["ip_country"].notna()) & (df["ip_country"] != df["user_home_country"])
-    ).astype(int)
-
     return df
 
 
 def add_user_features(df: pd.DataFrame) -> pd.DataFrame:
-
     df = df.sort_values(["user_id", "timestamp", "transaction_id"]).reset_index(drop=True)
-
-    for col_name, window in [("user_tx_count_1h", "1h"), ("user_tx_count_24h", "24h")]:
-        df[col_name] = (
-            df.groupby("user_id", sort=False)
-            .rolling(window, on="timestamp", closed="left")["amount_usd"]
-            .count()
-            .fillna(0)
-            .astype(int)
-            .to_numpy()
-        )
-
     df["time_since_last_tx_sec"] = (
         df.groupby("user_id", sort=False)["timestamp"].diff().dt.total_seconds()
     )
@@ -49,7 +31,6 @@ def add_user_features(df: pd.DataFrame) -> pd.DataFrame:
         .transform(lambda s: s.shift(1).expanding().mean())
     )
     df["amount_to_user_avg_ratio"] = df["amount_usd"] / user_avg_amount.where(user_avg_amount > 0)
-
     return df.sort_values(["timestamp", "transaction_id"]).reset_index(drop=True)
 
 
