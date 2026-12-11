@@ -70,7 +70,7 @@ def train() -> dict:
     joblib.dump(pipeline, ARTIFACTS_DIR / "model.joblib")
     (ARTIFACTS_DIR / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
 
-    print(f"Best threshold (val max F1): {best_threshold:.4f}")
+    print(f"Best threshold: {best_threshold:.4f}")
     for split in ("train", "val", "test"):
         m = metrics[split]
         print(
