@@ -66,3 +66,22 @@ DROP_COLS: list[str] = [
     "amount",
     "user_avg_amount_usd",
 ]
+
+REQUIRED_RAW_FIELDS = {
+    "timestamp",
+    "amount",
+    "currency",
+    "account_age_days",
+    "failed_attempts_1h",
+    "distance_from_home_km",
+    "kyc_verified",
+    "is_new_device",
+    "is_vpn_or_proxy",
+    "is_international",
+    "merchant_category",
+    "payment_method",
+    "entry_mode",
+    "user_home_country",
+    "device_type",
+    "ip_country",
+}
